@@ -1,0 +1,40 @@
+{
+  "id": "ROLE-CP11",
+  "name": "Mechanist",
+  "newIdentity": "CANDIDATE_ONLY_NOT_CREATED",
+  "assignment": "First offer as a specialization to an accepted creative/engineering contributor",
+  "candidates": [
+    "CP-017",
+    "CP-020",
+    "CP-023"
+  ],
+  "input": "A user task, source-grounded model, assets and accessibility constraints",
+  "output": "An interactive explanation or product journey with visible cause/effect and usability evidence",
+  "veto": "Cannot invent telemetry, draw authority from a diagram or copy artwork without rights.",
+  "whySeparate": "Combines interaction design, typed models and teaching; create a persistent identity only if this becomes a repeated workload with a distinct owner and measured benefit.",
+  "version": "0.1.0",
+  "roleBriefVersion": "0.2.0",
+  "productId": "CP-PRODUCT-011",
+  "publicName": "CP Modelsmith",
+  "publicDescription": "Build an editable model and calculate visible consequences.",
+  "internalName": "Mechanist",
+  "stage": "IMPLEMENTED_OFFLINE_KERNEL",
+  "runtime": "DETERMINISTIC_OFFLINE_WORKER",
+  "modes": [
+    "internal",
+    "standalone",
+    "hybrid"
+  ],
+  "repository": "https://github.com/BrandonDucar/cp-mechanist",
+  "repositoryState": "LOCAL_SOURCE_REMOTE_RELEASE_PENDING",
+  "active": false,
+  "modelBrain": null,
+  "authorityGranted": false,
+  "appBindings": "Derived from the CP capability homes; design mapping, not live routing.",
+  "contract": {
+    "schema": "cp.product-job.v1",
+    "version": "0.1.0",
+    "source": "BrandonDucar/ecosystem-bro/product-contract.mjs",
+    "sha256": "47792f2aec87c93898e816284d1aaea4cf79a59df9820163d841a0df00d7715a"
+  }
+}

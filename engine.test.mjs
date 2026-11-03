@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {run} from './engine.mjs';import {sample} from './example.mjs';
+const copy=()=>structuredClone(sample);
+test('calculates source-bound standalone scenario',async()=>{const r=await run(copy());assert.equal(r.result.outputs[0].value,30);assert.equal(r.result.outputs[0].unit,'USD');assert.equal(r.externalEffects,0);assert.equal(r.independentlyVerified,false);assert.equal(r.tenantId,'demo');assert.match(r.inputDigest,/^[a-f0-9]{64}$/);});
+test('internal and standalone share the same calculation',async()=>{const j=copy(),a=await run(j);j.mode='internal';assert.deepEqual((await run(j)).result,a.result);});
+test('declared override updates consequences',async()=>{const j=copy();j.task.overrides={quantity:5};assert.equal((await run(j)).result.outputs[0].value,50);});
+test('rejects incompatible units',()=>{const j=copy();j.task.nodes[0].op='add';assert.throws(()=>run(j),/units/);});
+test('rejects division by zero',()=>{const j=copy();j.task.inputs[1].value=0;j.task.nodes[0].op='divide';assert.throws(()=>run(j),/zero/);});
+test('rejects cycles and missing dependencies',()=>{const j=copy();j.task.nodes[0].args[0]='total';assert.throws(()=>run(j),/dependency/);});
+test('rejects duplicate IDs',()=>{const j=copy();j.task.nodes[0].id='quantity';assert.throws(()=>run(j),/Duplicate/);});
+test('rejects undeclared overrides and range violations',()=>{const j=copy();j.task.overrides={other:3};assert.throws(()=>run(j),/unsupported/);j.task.overrides={quantity:-1};assert.throws(()=>run(j),/bounds/);});
+test('rejects nonfinite input and unsupported operations',()=>{const j=copy();j.task.inputs[0].value=Infinity;assert.throws(()=>run(j),/Finite/);const k=copy();k.task.nodes[0].op='eval';assert.throws(()=>run(k),/operation/);});
+test('authority injection is rejected',()=>{const j=copy();j.authorityGranted=true;assert.throws(()=>run(j),/unsupported/);});
+test('no input mutation and deterministic output',async()=>{const j=copy(),before=JSON.stringify(j);assert.deepEqual(await run(j),await run(j));assert.equal(JSON.stringify(j),before);});
